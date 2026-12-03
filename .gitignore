@@ -1,0 +1,4 @@
+# The real birthday message stays local — only the encrypted payload is committed.
+message/message.html
+node_modules/
+.DS_Store

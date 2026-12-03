@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Grattis Beata</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="lock" class="card">
+      <div class="icon" aria-hidden="true">🔒</div>
+      <h1>One last step…</h1>
+      <p>Enter the 3-digit code from the crossword.</p>
+      <form id="code-form" autocomplete="off">
+        <div class="digits" id="digits">
+          <input inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 1" required>
+          <input inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 2" required>
+          <input inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 3" required>
+        </div>
+        <button type="submit" id="submit">Unlock</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="reveal" class="card reveal" hidden>
+      <div id="message"></div>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="payload.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

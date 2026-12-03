@@ -1,0 +1,98 @@
+:root {
+  --bg: #fff6ec;
+  --bg-2: #ffe3ef;
+  --card: #ffffff;
+  --text: #2b2233;
+  --muted: #6e6378;
+  --accent: #e2457a;
+  --accent-2: #f7a541;
+  --error: #c62f2f;
+  --border: #eadbe3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1622;
+    --bg-2: #2a1a2a;
+    --card: #26202d;
+    --text: #f5eef7;
+    --muted: #b6a9bf;
+    --accent: #ff6b9c;
+    --accent-2: #ffb85c;
+    --error: #ff7a7a;
+    --border: #3d3346;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg), var(--bg-2));
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+main { width: 100%; max-width: 560px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.08);
+}
+
+.icon { font-size: 48px; line-height: 1; }
+h1 { margin: 16px 0 8px; font-size: 1.75rem; }
+p { color: var(--muted); line-height: 1.5; }
+
+.digits { display: flex; justify-content: center; gap: 12px; margin: 28px 0 20px; }
+.digits input {
+  width: 64px; height: 76px;
+  font: 600 2rem/1 ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: center;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color .15s;
+}
+.digits input:focus { border-color: var(--accent); }
+
+button {
+  font: inherit; font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: 0; border-radius: 999px;
+  padding: 12px 36px;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: progress; }
+
+.status { min-height: 1.5em; margin: 16px 0 0; }
+.status.error { color: var(--error); }
+
+.shake { animation: shake .4s; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.reveal { animation: pop .6s cubic-bezier(.2, 1.4, .4, 1); text-align: left; }
+.reveal h1, .reveal h2 { text-align: center; }
+.reveal p { color: var(--text); }
+.reveal img, .reveal video, .reveal iframe { max-width: 100%; border-radius: 12px; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+@media (max-width: 400px) {
+  .card { padding: 32px 18px; }
+  .digits input { width: 56px; height: 68px; }
+}
